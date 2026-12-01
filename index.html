@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a1f">
+  <meta name="description" content="Forgotten Lands — a dark medieval fantasy RPG adventure.">
+  <title>Forgotten Lands | A Medieval Fantasy RPG</title>
+  <link rel="stylesheet" href="./dist/output.css">
+</head>
+<body class="home-page">
+  <div class="scene-background" aria-hidden="true">
+    <img src="./assets/background-placeholder.jpg" alt="">
+    <div class="scene-overlay"></div>
+  </div>
+
+  <main class="site-shell home-shell">
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Forgotten Lands home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text"><strong>Forgotten Lands</strong><small>A medieval fantasy RPG</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="./index.html">Home</a>
+        <a href="./how-to-play.html">How to play</a>
+        <a href="./login.html">Login</a>
+        <a href="#settings">Settings <span aria-hidden="true">⚙</span></a>
+      </nav>
+    </header>
+
+    <section class="home-hero">
+      <p class="eyebrow"><span></span> A turn-based RPG adventure</p>
+      <h1>FORGOTTEN<br><em>LANDS</em></h1>
+      <p class="hero-copy">An island swallowed by darkness. A prisoner with nothing to lose. Your journey begins behind the walls of a forgotten prison.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="./new-game.html">Begin your journey <span aria-hidden="true">→</span></a>
+        <a class="button button-ghost" href="./how-to-play.html">How to play</a>
+      </div>
+      <p class="signin-hint">Already have an account? <a href="./login.html">Sign in here</a></p>
+      <div class="feature-words"><span>Explore</span><i></i><span>Survive</span><i></i><span>Discover</span></div>
+    </section>
+
+    <footer class="site-footer"><span>FORGOTTEN LANDS</span><i>/</i><span>PIXEL ART · TURN-BASED RPG</span><span class="footer-status">EARLY BUILD</span></footer>
+  </main>
+
+  <section id="settings" class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <a class="modal-backdrop" href="#" aria-label="Close settings"></a>
+    <div class="modal-card settings-card">
+      <div class="modal-heading"><div><p class="eyebrow">GAME PREFERENCES</p><h2 id="settings-title">Settings</h2></div><a class="modal-close" href="#" aria-label="Close">✕</a></div>
+      <div class="setting-group">
+        <h3>Audio</h3>
+        <label class="range-row"><span>Master volume</span><input type="range" min="0" max="100" value="80"><output>80%</output></label>
+        <label class="range-row"><span>Music</span><input type="range" min="0" max="100" value="70"><output>70%</output></label>
+        <label class="range-row"><span>Sound effects</span><input type="range" min="0" max="100" value="80"><output>80%</output></label>
+      </div>
+      <div class="setting-group">
+        <h3>Gameplay</h3>
+        <label class="select-row"><span>Language</span><select><option>English</option><option>Bahasa Indonesia</option></select></label>
+        <label class="select-row"><span>Text speed</span><select><option>Normal</option><option>Slow</option><option>Fast</option><option>Instant</option></select></label>
+      </div>
+      <div class="setting-group">
+        <h3>Keyboard controls</h3>
+        <div class="key-row"><span>Move</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+        <div class="key-row"><span>Interact</span><kbd>E</kbd></div>
+        <div class="key-row"><span>Inventory</span><kbd>I</kbd></div>
+        <div class="key-row"><span>Pause</span><kbd>ESC</kbd></div>
+      </div>
+      <a class="button button-primary button-wide" href="#">Done</a>
+      <p class="small-note">Settings are a frontend prototype for now.</p>
+    </div>
+  </section>
+  <script src="./src/app.js"></script>
+</body>
+</html>
