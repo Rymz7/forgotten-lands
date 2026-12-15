@@ -1,7 +1,265 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b0a1f"><title>Prison Cell | Forgotten Lands</title><link rel="stylesheet" href="./dist/output.css"></head>
-<body class="game-page"><main class="game-shell">
-<header class="game-topbar"><a class="brand" href="./index.html"><span class="brand-mark">✦</span><span class="brand-text"><strong>Forgotten Lands</strong><small>Chapter I · The Prison</small></span></a><div class="status-cluster"><div class="status-item"><span>HP</span><strong id="hp-value">8 / 8</strong><div class="meter"><i id="hp-meter" style="width:100%"></i></div></div><div class="status-item"><span>ENERGY</span><strong id="energy-value">8 / 8</strong><div class="meter energy-meter"><i id="energy-meter" style="width:100%"></i></div></div><div class="time-display"><small>LOCAL TIME</small><strong id="game-clock">06:00 AM</strong></div></div><a class="button button-ghost compact-button" href="./index.html">Exit</a></header>
-<section class="game-layout"><div class="map-panel"><div class="map-heading"><div><p class="eyebrow">CURRENT LOCATION</p><h1>Prison Cell</h1></div><span class="location-tag">INDOORS</span></div><div class="dungeon-map" id="dungeon-map" aria-label="Prison cell demo map"><div class="map-grid" id="map-grid"></div><div class="player-token" id="player-token" aria-label="Lucius">L</div></div><p class="map-hint">Use W A S D or the arrow keys to move. Each step advances time by 30 minutes.</p></div>
-<aside class="game-sidebar"><section class="side-card"><p class="eyebrow">THE PRISONER</p><h2>Lucius</h2><p class="muted-copy">An unfamiliar cell. A locked door. Something feels wrong beyond these walls.</p></section><section class="side-card"><p class="eyebrow">ACTIONS</p><button class="action-button" id="interact-button" type="button"><span>Interact</span><kbd>E</kbd></button><a class="action-button" href="./inventory.html"><span>Inventory</span><kbd>I</kbd></a><button class="action-button" id="rest-button" type="button"><span>Rest (demo)</span><kbd>R</kbd></button><p class="game-message" id="game-message" aria-live="polite">You hear distant footsteps beyond the cell door.</p></section><section class="side-card"><p class="eyebrow">CONTROLS</p><div class="controls-mini"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span><kbd>E</kbd><span>Interact</span></div></section></aside></section>
-<footer class="game-footer"><span>DEMO GAMEPLAY · TEMPORARY SESSION · SAVE SLOTS NOT CONNECTED</span><a href="./index.html">Return to title</a></footer></main><script src="./src/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a1f">
+  <title>The Forgotten Forest | Forgotten Lands</title>
+  <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body class="game-page forest-game">
+  <main class="game-shell">
+
+    <header class="game-topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">✦</span>
+        <span class="brand-text">
+          <strong>Forgotten Lands</strong>
+          <small>Chapter I · The Forgotten Forest</small>
+        </span>
+      </a>
+
+      <div class="status-cluster">
+        <div class="status-item">
+          <span>HP</span>
+          <strong id="hp-value">20 / 20</strong>
+          <div class="meter"><i id="hp-meter"></i></div>
+        </div>
+
+        <div class="status-item">
+          <span>ENERGY</span>
+          <strong id="energy-value">10 / 10</strong>
+          <div class="meter energy-meter"><i id="energy-meter"></i></div>
+        </div>
+
+        <div class="time-display">
+          <small>LOCAL TIME</small>
+          <strong id="game-clock">06:00 AM</strong>
+        </div>
+      </div>
+
+      <a class="button button-ghost compact-button" href="./index.html">
+        Exit
+      </a>
+    </header>
+
+    <section class="game-layout">
+
+      <div class="map-panel">
+        <div class="map-heading">
+          <div>
+            <p class="eyebrow">CURRENT LOCATION</p>
+            <h1 id="location-name">The Forgotten Forest</h1>
+          </div>
+
+          <span class="location-tag" id="location-tag">WILDERNESS</span>
+        </div>
+
+        <div
+          class="dungeon-map forest-map"
+          id="dungeon-map"
+          aria-label="Forest exploration map"
+        >
+          <div class="map-grid forest-grid" id="map-grid"></div>
+          <div class="player-token" id="player-token" aria-label="Player">L</div>
+        </div>
+
+        <p class="map-hint">
+          Move with W A S D or arrow keys.
+          Every successful move advances time by 30 minutes.
+        </p>
+
+        <div class="exploration-stats">
+          <div>
+            <small>STEPS TAKEN</small>
+            <strong id="steps-value">0</strong>
+          </div>
+
+          <div>
+            <small>SAFE STEPS LEFT</small>
+            <strong id="safe-value">5</strong>
+          </div>
+
+          <div>
+            <small>ENCOUNTER CHANCE</small>
+            <strong id="chance-value">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <aside class="game-sidebar">
+
+        <section class="side-card">
+          <p class="eyebrow">THE WANDERER</p>
+          <h2>Lucius</h2>
+
+          <p class="muted-copy">
+            You awaken beneath the ancient trees.
+            The forest is quiet, but the island feels far from empty.
+          </p>
+        </section>
+
+        <section class="side-card">
+          <p class="eyebrow">ACTIONS</p>
+
+          <button class="action-button" id="rest-button" type="button">
+            <span>Rest</span>
+            <kbd>R</kbd>
+          </button>
+
+          <a class="action-button" href="./inventory.html">
+            <span>Inventory</span>
+            <kbd>I</kbd>
+          </a>
+
+          <p class="game-message" id="game-message" aria-live="polite">
+            The forest surrounds you. Your first five steps are safe.
+          </p>
+        </section>
+
+        <section class="side-card">
+          <p class="eyebrow">CONTROLS</p>
+
+          <div class="controls-mini">
+            <kbd>W</kbd>
+            <kbd>A</kbd>
+            <kbd>S</kbd>
+            <kbd>D</kbd>
+            <span>Move</span>
+            <kbd>R</kbd>
+            <span>Rest</span>
+            <kbd>I</kbd>
+            <span>Inventory</span>
+          </div>
+        </section>
+
+      </aside>
+    </section>
+
+    <footer class="game-footer">
+      <span>GAMEPLAY PROTOTYPE · LOCAL SESSION · SAVE SLOTS NOT CONNECTED</span>
+      <a href="./index.html">Return to title</a>
+    </footer>
+
+  </main>
+
+  <!-- BATTLE OVERLAY -->
+  <section
+    class="battle-overlay"
+    id="battle-overlay"
+    hidden
+    aria-labelledby="battle-title"
+  >
+    <div class="battle-panel">
+
+      <div class="battle-heading">
+        <div>
+          <p class="eyebrow">RANDOM ENCOUNTER</p>
+          <h2 id="battle-title">A creature approaches</h2>
+        </div>
+
+        <span class="location-tag">BATTLE</span>
+      </div>
+
+      <div class="battle-scene">
+
+        <div class="combatant player-combatant">
+          <div class="combatant-sprite" id="player-sprite">L</div>
+          <strong>Lucius</strong>
+          <small id="battle-player-hp">HP 20 / 20</small>
+        </div>
+
+        <div class="battle-vs">VS</div>
+
+        <div class="combatant enemy-combatant">
+          <div class="combatant-sprite" id="enemy-sprite">?</div>
+          <strong id="enemy-name">Forest creature</strong>
+          <small id="enemy-hp">HP 10 / 10</small>
+        </div>
+
+      </div>
+
+      <p class="battle-log" id="battle-log" aria-live="polite">
+        Choose your action.
+      </p>
+
+      <!-- PLAYER ACTIONS -->
+      <div class="battle-actions" id="battle-actions">
+        <p class="battle-section-label">
+          YOUR TURN · CHOOSE AN ATTACK
+        </p>
+
+        <button class="battle-action" id="basic-attack" type="button">
+          <span>
+            <strong>Quick Strike</strong>
+            <small>Reliable attack · No energy cost</small>
+          </span>
+          <kbd>1</kbd>
+        </button>
+
+        <button class="battle-action" id="heavy-attack" type="button">
+          <span>
+            <strong>Heavy Strike</strong>
+            <small>Higher damage · Costs 2 energy</small>
+          </span>
+          <kbd>2</kbd>
+        </button>
+
+        <button class="battle-action secondary-action" id="flee-button" type="button">
+          <span>
+            <strong>Attempt to flee</strong>
+            <small>Return to the forest if successful</small>
+          </span>
+          <kbd>F</kbd>
+        </button>
+      </div>
+
+      <!-- TIMING QTE -->
+      <div class="qte-panel" id="qte-panel" hidden>
+        <p class="battle-section-label" id="qte-label">
+          ATTACK TIMING
+        </p>
+
+        <p class="qte-instruction" id="qte-instruction">
+          Press SPACE when the marker enters the highlighted zone.
+        </p>
+
+        <div class="timing-track" id="timing-track">
+          <div class="timing-target" id="timing-target"></div>
+          <div class="timing-marker" id="timing-marker"></div>
+        </div>
+
+        <div class="timing-meta">
+          <span>Press SPACE</span>
+          <span id="qte-countdown">Ready</span>
+        </div>
+
+        <button
+          class="button button-primary qte-button"
+          id="qte-button"
+          type="button"
+        >
+          HIT SPACE / TAP HERE
+        </button>
+      </div>
+
+      <!-- BATTLE RESULT -->
+      <div class="battle-result" id="battle-result" hidden>
+        <p id="battle-result-text"></p>
+
+        <button
+          class="button button-primary button-wide"
+          id="continue-battle"
+          type="button"
+        >
+          Continue
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="./src/app.js"></script>
+</body>
+</html>
